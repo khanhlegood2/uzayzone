@@ -4,8 +4,8 @@ UzayGPT iki parçadan oluşur:
 
 | Parça | Nerede | Ne yapar |
 |---|---|---|
-| `uzaygpt/index.html` | GitHub Pages (site) | Sohbet ekranı |
-| `uzaygpt/worker.js` | Cloudflare Workers | API anahtarını saklar, Claude'a sorar |
+| `public/uzaygpt/index.html` | Vercel (site) | Sohbet ekranı |
+| `public/uzaygpt/worker.js` | Cloudflare Workers | API anahtarını saklar, Claude'a sorar |
 
 **Neden ikiye ayrılıyor?** Anthropic API anahtarı tarayıcıya konulamaz — siteyi
 açan herkes kaynak koddan görür ve senin hesabından harcama yapabilir. Worker
@@ -34,7 +34,7 @@ günde 100.000 istek verir), sadece Anthropic'te kullandığın kadar ödersin.
 2. Sol menüden **Compute (Workers)** → **Create** → **Start with Hello World!** → **Deploy**.
 3. Worker'a bir isim ver: `uzaygpt`.
 4. Açılan sayfada **Edit code** (veya **</> Edit code**) düğmesine bas.
-5. Editördeki tüm kodu sil, bu depodaki **`uzaygpt/worker.js`** dosyasının
+5. Editördeki tüm kodu sil, bu depodaki **`public/uzaygpt/worker.js`** dosyasının
    içeriğini olduğu gibi yapıştır.
 6. Sağ üstten **Deploy**.
 
@@ -60,7 +60,7 @@ Worker sayfasının üstünde şuna benzer bir adres yazar:
 https://uzaygpt.kullaniciadin.workers.dev
 ```
 
-Bunu kopyala ve `uzaygpt/index.html` dosyasında şu satırı bul:
+Bunu kopyala ve `public/uzaygpt/index.html` dosyasında şu satırı bul:
 
 ```js
 const API = 'https://uzaygpt.DEGISTIR.workers.dev';
@@ -72,22 +72,22 @@ Kendi adresinle değiştir:
 const API = 'https://uzaygpt.kullaniciadin.workers.dev';
 ```
 
-Sonra commit + push. GitHub Pages birkaç dakikada yayına alır.
+Sonra commit + push. Vercel birkaç dakika içinde otomatik yayına alır.
 
 ---
 
 ## 5. Alan adını Worker'a tanıt
 
-`worker.js` içindeki `IZINLI_ADRESLER` listesinde `https://uzay.zone` zaten var.
-Başka bir alan adından da kullanacaksan listeye ekleyip Worker'ı yeniden
-**Deploy** et. Listede olmayan bir siteden gelen istek `403` alır — böylece
+`worker.js` içindeki `IZINLI_ADRESLER` listesinde `https://game9k-zone.vercel.app`
+ve gelecekte kullanılacak `https://game9k.com` adresleri zaten var. Başka bir
+alan adından da kullanacaksan listeye ekleyip Worker'ı yeniden **Deploy** et. Listede olmayan bir siteden gelen istek `403` alır — böylece
 başkası Worker'ı kendi sitesinde kullanamaz.
 
 ---
 
 ## 6. Test et
 
-`https://uzay.zone/uzaygpt/` adresini aç ve bir soru sor.
+`https://game9k-zone.vercel.app/uzaygpt/` adresini aç ve bir soru sor.
 
 | Ne görüyorsun | Sebebi | Çözümü |
 |---|---|---|
@@ -132,9 +132,9 @@ aylık bir harcama tavanı koymanı öneririm.
 
 UzayGPT **Uzay Coin veremez**, çünkü:
 
-1. `uzaygpt/index.html` hiçbir yerde `window.UzayHesap.odul()` çağırmaz.
-   Sayfa `hesap.js`'i yalnızca sağ üstteki rozeti göstermek için yükler.
-2. Coin yazımı `hesap.js` üzerinden yapılır ve `firebase-rules.json`
+1. `public/uzaygpt/index.html` hiçbir yerde `window.UzayHesap.odul()` çağırmaz.
+   Sayfa `public/hesap.js` dosyasını yalnızca sağ üstteki rozeti göstermek için yükler.
+2. Coin yazımı `public/hesap.js` üzerinden yapılır ve `firebase-rules.json`
    kuralları tek ödülü 250, günlük toplamı 1000 ile sınırlar.
 3. Modelin ne söylediğinin bir önemi yok — "sana 60000 coin verdim" dese bile
    hiçbir şey yazılmaz. Sistem talimatı ayrıca bu cümleyi kurmamasını söyler.

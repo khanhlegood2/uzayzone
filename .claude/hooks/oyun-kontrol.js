@@ -6,24 +6,34 @@
 // Çıktı: sorun varsa {"decision":"block","reason":...}, temizse hiçbir şey.
 
 const fs = require('fs');
+const path = require('path');
 
-// Oyun olmayan üst düzey klasörler
-const OYUN_DEGIL = new Set(['admin', 'hediye', 'logo', '.claude', 'node_modules']);
+// Oyun olmayan public/ altındaki klasörler
+const OYUN_DEGIL = new Set([
+  'admin',
+  'haberler',
+  'hediye',
+  'logo',
+  'sikayetler',
+  'skor-tablosu',
+  'uzaygpt'
+]);
 
 function oku(stdin) {
   try { return JSON.parse(stdin); } catch { return null; }
 }
 
 function oyunDosyasiMi(p) {
-  const yol = p.replace(/\\/g, '/');
-  const i = yol.toLowerCase().lastIndexOf('/uzayzone/');
-  if (i === -1) return null;
-  const parcalar = yol.slice(i + '/uzayzone/'.length).split('/');
-  // tam olarak <klasor>/index.html olmalı — kök index.html veya derin yollar değil
-  if (parcalar.length !== 2) return null;
-  if (parcalar[1].toLowerCase() !== 'index.html') return null;
-  if (OYUN_DEGIL.has(parcalar[0])) return null;
-  return parcalar[0];
+  const repoKok = path.resolve(__dirname, '../..');
+  const yol = path.relative(repoKok, path.resolve(p)).replace(/\\/g, '/');
+  const parcalar = yol.split('/');
+
+  // tam olarak public/<klasor>/index.html olmalı — portal sayfaları ve derin yollar değil
+  if (parcalar.length !== 3) return null;
+  if (parcalar[0] !== 'public') return null;
+  if (parcalar[2].toLowerCase() !== 'index.html') return null;
+  if (OYUN_DEGIL.has(parcalar[1])) return null;
+  return parcalar[1];
 }
 
 // Bir id'nin bir yerde tanımlandığına dair kanıt: id="x", id='x', el.id = 'x', {id:'x'}
@@ -109,14 +119,14 @@ process.stdin.on('end', () => {
   if (!sorunlar.length) process.exit(0);
 
   const reason =
-    `[${oyun}/index.html] portal kontrolü ${sorunlar.length} sorun buldu:\n` +
+    `[public/${oyun}/index.html] portal kontrolü ${sorunlar.length} sorun buldu:\n` +
     sorunlar.map((s, i) => `${i + 1}. ${s}`).join('\n');
 
   process.stdout.write(
     JSON.stringify({
       decision: 'block',
       reason,
-      systemMessage: `⚠ ${oyun}/index.html: ${sorunlar.length} portal kontrolü uyarısı`,
+      systemMessage: `⚠ public/${oyun}/index.html: ${sorunlar.length} portal kontrolü uyarısı`,
     })
   );
   process.exit(0);

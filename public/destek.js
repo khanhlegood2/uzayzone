@@ -835,7 +835,7 @@ async function gonder() {
     // file:// ile yerel testte bile mailde canlı site adresi görünsün
     const kok = location.protocol.indexOf('http') === 0
       ? new URL('hediye/', location.href).href
-      : 'https://uzay.zone/hediye/';
+      : 'https://game9k-zone.vercel.app/hediye/';
     hediyeLink = kok + '#' + b64;
   }
   const gov = [

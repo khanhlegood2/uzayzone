@@ -1,6 +1,6 @@
 # Ücretsiz Asset Kullanımı
 
-Oyunun görsel/işitsel kalitesini artırmak için **ücretsiz CC0 / CC-BY lisanslı asset**'ler indir ve kullan. Tüm assetler oyun klasörü altında `assets/` alt klasörüne koyulmalı.
+Oyunun görsel/işitsel kalitesini artırmak için **ücretsiz CC0 / CC-BY lisanslı asset**'ler indir ve kullan. Tüm assetler `public/<oyun-klasoru>/assets/` alt klasörüne koyulmalı.
 
 ## Önerilen kaynaklar (telif derdi yok)
 
@@ -18,15 +18,15 @@ Oyunun görsel/işitsel kalitesini artırmak için **ücretsiz CC0 / CC-BY lisan
 
 1. Oyunun ne tür asset'e ihtiyacı olduğunu belirle (ör. "uçak sprite + patlama sesi", "ağaç GLB modeli + yaprak doku")
 2. Yukarıdaki kaynaklardan **CC0 veya CC-BY** olan doğrudan indirme URL'lerini bul
-3. `curl` veya `Invoke-WebRequest` ile `<oyun-klasoru>/assets/` altına indir:
+3. `curl` veya `Invoke-WebRequest` ile `public/<oyun-klasoru>/assets/` altına indir:
    ```powershell
-   New-Item -ItemType Directory -Force <oyun-klasoru>/assets | Out-Null
-   Invoke-WebRequest -Uri "<doğrudan-url>" -OutFile "<oyun-klasoru>/assets/<dosya>"
+   New-Item -ItemType Directory -Force public/<oyun-klasoru>/assets | Out-Null
+   Invoke-WebRequest -Uri "<doğrudan-url>" -OutFile "public/<oyun-klasoru>/assets/<dosya>"
    ```
    veya bash ortamında:
    ```bash
-   mkdir -p <oyun-klasoru>/assets
-   curl -L "<doğrudan-url>" -o <oyun-klasoru>/assets/<dosya>
+   mkdir -p public/<oyun-klasoru>/assets
+   curl -L "<doğrudan-url>" -o public/<oyun-klasoru>/assets/<dosya>
    ```
 4. Asset'leri relatif yolla kullan (`./assets/ship.png`, `./assets/hit.ogg`)
 5. **CC-BY** ise oyun HTML'ine bir kredi yorumu ekle:

@@ -1,6 +1,6 @@
 ---
 name: new-game
-description: Uzay Zone portalına yeni bir oyun ekle. Yeni klasör oluşturur, oyunun index.html dosyasını yapar, ana sayfaya kart olarak ekler ve ana sayfaya dön butonu koyar. 2+ kişilik oyunlara oda kodu ile "Arkadaşınla Oyna" çok oyunculu modunu da ekler.
+description: Uzay Zone portalına yeni bir oyun ekle. public/ altında oyun klasörü ve index.html oluşturur, lib/games.ts ve lib/i18n.ts içine portal kartını/çevirilerini ekler, gerekiyorsa next.config.mjs rotasını günceller. 2+ kişilik oyunlara oda kodu ile "Arkadaşınla Oyna" çok oyunculu modunu da ekler.
 argument-hint: [oyun-açıklaması]
 user-invocable: true
 ---
@@ -27,7 +27,7 @@ Kullanıcının `$ARGUMENTS` ile verdiği açıklamadan şunları çıkar veya g
 
 Basit 2D bulmaca / kart / sıra tabanlı / DOM ağırlıklı oyunlarda **vanilla JS + Canvas** kal, referans dosyasını açma.
 
-Sprite'lı arcade, fizik, 3D veya yüksek performans grafik gerekiyorsa → **oku:** `references/kutuphane-secimi.md` (kütüphane tablosu + CDN URL'leri)
+Sprite'lı arcade, fizik, 3D veya yüksek performans grafik gerekiyorsa → **oku:** `references/kutuphane-secimi.md` (kütüphane tablosu + CDN URL'leri). Oyunlar statik `public/` sayfaları olduğu için kütüphaneler CDN üzerinden yüklenir; npm bağımlılığı ekleme.
 
 ## Adım 3: Asset Kararı
 
@@ -37,16 +37,16 @@ Sprite'lı arcade, fizik, 3D veya yüksek performans grafik gerekiyorsa → **ok
 - Geometrik şekiller, basit ikon → Canvas/SVG ile çiz
 - Pattern, gradient, parçacık → procedural üret
 
-Gerçekten sprite / 3D model / hazır ses gerekiyorsa → **oku:** `references/assetler.md` (CC0 kaynakları, indirme akışı, fallback)
+Gerçekten sprite / 3D model / hazır ses gerekiyorsa → **oku:** `references/assetler.md` (CC0 kaynakları, indirme akışı, fallback). Assetler `public/<oyun-klasoru>/assets/` altına gider.
 
 ## Adım 4: Oyun Dosyasını Oluştur
 
-`<klasor-adi>/index.html` yaz. Kurallar:
+`public/<klasor-adi>/index.html` yaz. Kurallar:
 
 - **Türkçe**: Tüm görünür metinler Türkçe (`lang="tr"`)
 - **Responsive**: Mobil ve masaüstü uyumlu (viewport meta + media queries)
 - **Tek HTML dosyası**: CSS ve JS inline (kütüphane CDN'i ve `assets/` dışında harici dosya yok)
-- **Bağımsız çalışsın**: Portal olmadan da `<klasor>/index.html` doğrudan açılabilmeli
+- **Bağımsız çalışsın**: Portal olmadan da `public/<klasor>/index.html` doğrudan açılabilmeli
 - **Kaliteli, cilalı, tam çalışır**: Yarım bırakma; HUD, oyun sonu, restart butonu, sesler dahil olsun
 - **Performans**: Canvas tabanlı oyunlar için `requestAnimationFrame`; objeleri yeniden kullan (pool)
 - **Erişilebilirlik**: Klavye + dokunma kontrolü; renk körü dostu kontrast
@@ -63,34 +63,37 @@ Analytics satırı, `hesap.js` + coin ödülü ve Ana Sayfa butonu zorunlu → *
 
 2+ kişilikse → **oku:** `references/coklu-oyuncu.md` (`multiplayer.js` API'si, sıra tabanlı vs gerçek zamanlı desen, arayüz paneli, sık hatalar)
 
-## Adım 6: Ana Sayfaya Kart Ekle
+## Adım 6: Portal Kartını ve Çevirilerini Ekle
 
-`index.html` içindeki `GAMES` array'inin **sonuna** yeni oyun objesini ekle — kart otomatik olarak listenin başında ve "YENİ" rozetiyle çıkar.
+1. `lib/games.ts` içindeki `GAMES` array'inin **sonuna** yeni oyun objesini ekle. Kart otomatik olarak listenin başında ve "YENİ" rozetiyle çıkar. `tags` alanı zorunludur; kategori filtreleri bu değerleri kullanır.
+2. `lib/i18n.ts` içindeki `TEXT.<dil>.games` haritasına `"<klasor-adi>/": ["Çevrilmiş ad", [türler], "Çevrilmiş açıklama"]` satırını ekle. 12 dilin tamamını doldur; bir çeviri eksikse kart Türkçe yedek metne düşer.
+3. `next.config.mjs` içindeki `legacyPages` listesine `<klasor-adi>` değerini ekle. `trailingSlash: true` sayesinde `/klasor-adi` adresi `/klasor-adi/` altında sunulur ve göreli asset yolları doğru çalışır.
 
-Obje şeması ve renk türetme → `references/portal-entegrasyon.md` (Adım 4'te zaten okuduysan tekrar açma)
+Obje şeması, renk türetme ve ödül tablosu → `references/portal-entegrasyon.md` (Adım 4'te zaten okuduysan tekrar açma)
 
 ## Adım 7: Doğrulama
 
-`oyun-kontrol.js` hook'u analytics satırını, Ana Sayfa butonunu, `lang="tr"`, viewport ve çok oyunculu panel ID'lerini yazma sonrası otomatik denetler — uyarı gelirse düzelt. Sen şunlara bak:
+`oyun-kontrol.js` hook'u `public/<klasor-adi>/index.html` her yazıldığında analytics satırını, Ana Sayfa butonunu, `lang="tr"`, viewport ve kopuk `getElementById` bağlantılarını otomatik denetler — uyarı gelirse düzelt. Sen şunlara bak:
 
-1. Klasör (`<klasor-adi>/`) ve `index.html` oluşturuldu mu
-2. Asset indirildiyse `<klasor-adi>/assets/` altında doğru yolda mı
-3. Kütüphane CDN'i doğru ve güncel mi
-4. Oyun bağımsız çalışıyor mu (mantık hatası, asset yükleme hatası yok mu)
-5. `index.html` GAMES array'ine kart eklendi mi
-5b. `hesap.js` içindeki `ODUL` tablosuna oyunun satırı eklendi mi (yoksa coin kazanılmaz)
-6. Kullanıcıya oyunu tarayıcıda test etmesini söyle, ana sayfa URL'sini hatırlat — çok oyunculu eklendiyse **yerel sunucu gerektiğini** de belirt
+1. `public/<klasor-adi>/index.html` ve varsa `public/<klasor-adi>/assets/` doğru yolda mı
+2. Kütüphane CDN'i doğru ve güncel mi
+3. Oyun bağımsız çalışıyor mu (mantık hatası, asset yükleme hatası yok mu)
+4. `lib/games.ts` GAMES array'ine kart ve `lib/i18n.ts` içine 12 dilin çevirisi eklendi mi
+5. `next.config.mjs` içindeki `legacyPages` listesine klasör eklendi mi
+6. `public/hesap.js` içindeki `ODUL` tablosuna oyunun satırı eklendi mi (yoksa coin kazanılmaz)
+7. `npm run typecheck` ve `npm run build` başarılı mı
+8. Kullanıcıya oyunu tarayıcıda test etmesini söyle, `npm run dev` ile açılan ana sayfa URL'sini hatırlat — çok oyunculu eklendiyse **yerel Next.js sunucusu gerektiğini** de belirt
 
 ## Mevcut Oyun Referansları
 
 Bir deseni nasıl uyguladığını görmek için:
 
-- `kibrit-oyunu/` — vanilla bulmaca
-- `neonball/` — vanilla arcade
-- `yildiz-avcisi/` — vanilla 2D shooter
-- `hafiza-bahcesi/` — DOM card flip
-- `kule-yigini/`, `uzay-kacisi/`, `mini-mimar/` — Three.js 3D
-- `xox/` — sıra tabanlı çok oyunculu
-- `uzay-pingpong/`, `neon-tron/` — katılan kendi nesnesinin sahibi
-- `uzay-sumo/`, `tank-savasi/` — yerel tahmin + düzeltme (`tank-savasi` ayrıca bozulabilir harita)
-- `stickman-dovus/` — senkron lobi + silah seçimi
+- `public/kibrit-oyunu/` — vanilla bulmaca
+- `public/neonball/` — vanilla arcade
+- `public/yildiz-avcisi/` — vanilla 2D shooter
+- `public/hafiza-bahcesi/` — DOM card flip
+- `public/kule-yigini/`, `public/uzay-kacisi/`, `public/mini-mimar/` — Three.js 3D
+- `public/xox/` — sıra tabanlı çok oyunculu
+- `public/uzay-pingpong/`, `public/neon-tron/` — katılan kendi nesnesinin sahibi
+- `public/uzay-sumo/`, `public/tank-savasi/` — yerel tahmin + düzeltme (`tank-savasi` ayrıca bozulabilir harita)
+- `public/stickman-dovus/` — senkron lobi + silah seçimi
