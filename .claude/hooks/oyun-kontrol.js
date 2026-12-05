@@ -15,8 +15,7 @@ const OYUN_DEGIL = new Set([
   'hediye',
   'logo',
   'sikayetler',
-  'skor-tablosu',
-  'uzaygpt'
+  'skor-tablosu'
 ]);
 
 function oku(stdin) {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-legacy-page="true" data-vi-title="XOX — Uzay Zone">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -369,6 +369,8 @@
   </style>
 <script src="../analytics.js"></script>
 <script src="../hesap.js" defer></script>
+<script src="../dil.js"></script>
+<script src="../legacy-i18n.js"></script>
 </head>
 <body>
 
@@ -628,8 +630,9 @@ document.getElementById('size-options').addEventListener('click', e => {
   const btn = e.target.closest('.option-btn');
   if (!btn) return;
   const n = parseInt(btn.dataset.val, 10);
-  document.getElementById('htp-streak').innerHTML =
-    `Sırayla <b>X</b> veya <b>O</b> koy, <b>${streakLabels[n]} yan yana</b> getir — kazandın!`;
+  document.getElementById('htp-streak').innerHTML = window.UzayLegacy?.isVietnamese()
+    ? `Luân phiên đặt <b>X</b> hoặc <b>O</b>, xếp <b>${n} quân thẳng hàng</b> — bạn thắng!`
+    : `Sırayla <b>X</b> veya <b>O</b> koy, <b>${streakLabels[n]} yan yana</b> getir — kazandın!`;
 });
 
 document.getElementById('start-btn').addEventListener('click', startGame);

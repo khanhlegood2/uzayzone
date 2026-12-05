@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-legacy-page="true" data-vi-title="Thử Thách Que Diêm — Uzay Zone">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -173,6 +173,8 @@ body::before{
 </style>
 <script src="../analytics.js"></script>
 <script src="../hesap.js" defer></script>
+<script src="../dil.js"></script>
+<script src="../legacy-i18n.js"></script>
 </head>
 <body>
 <div class="floaters" id="floaters"></div>
@@ -565,7 +567,7 @@ function render(){
       <div class="card-inner">
         <div class="task-banner">
           <div class="quest-icon">🎯</div>
-          <div class="task-title"><strong>${fromStr}</strong> sayısını şu sayıya çevir:</div>
+          <div class="task-title"><strong>${fromStr}</strong> ${window.UzayLegacy?.t("sayısını şu sayıya çevir:") || "sayısını şu sayıya çevir:"}</div>
           <div class="target-num">✨ ${targetStr} ✨</div>
           <div class="task-hint"><em>${p.moves}</em> kibrit taşıyarak hedefine ulaş!</div>
         </div>

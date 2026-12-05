@@ -7,7 +7,6 @@ const nextConfig = {
     const legacyPages = [
       'haberler',
       'skor-tablosu',
-      'uzaygpt',
       'sikayetler',
       'hediye',
       'logo',

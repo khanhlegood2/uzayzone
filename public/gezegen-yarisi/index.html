@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-legacy-page="true" data-vi-title="Đua Hành Tinh — Uzay Zone">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -210,6 +210,8 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:1px;line-height:1.15;
 </style>
 <script src="../analytics.js"></script>
 <script src="../hesap.js" defer></script>
+<script src="../dil.js"></script>
+<script src="../legacy-i18n.js"></script>
 </head>
 <body>
 
@@ -241,57 +243,57 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:1px;line-height:1.15;
 <!-- ══ Menü ══ -->
 <div id="menu" class="ekran on">
   <div class="kart">
-    <h1>GEZEGEN YARIŞI</h1>
-    <div class="slogan">Zarı at, yakıtınla ayarla, solucan deliklerinden geç.<br>Hedef gezegene ilk varan kazanır.</div>
+    <h1 data-vi="ĐUA HÀNH TINH">GEZEGEN YARIŞI</h1>
+    <div class="slogan" data-vi-html="Tung xúc xắc, điều chỉnh bằng nhiên liệu và đi qua lỗ giun.<br>Người đầu tiên đến hành tinh đích sẽ thắng.">Zarı at, yakıtınla ayarla, solucan deliklerinden geç.<br>Hedef gezegene ilk varan kazanır.</div>
 
     <div id="b-mod" class="bolum on">
       <div class="mod-liste">
-        <button class="mod" id="m-solo"><span class="ic">🤖</span><span><b>Tek Kişi</b><span>Bilgisayara karşı yarış</span></span></button>
-        <button class="mod" id="m-yerel"><span class="ic">👥</span><span><b>Aynı Ekran</b><span>2-5 kişi sırayla aynı cihazda</span></span></button>
-        <button class="mod" id="m-net"><span class="ic">🌐</span><span><b>Arkadaşınla</b><span>Oda kodu ile 2-5 kişi uzaktan</span></span></button>
+        <button class="mod" id="m-solo"><span class="ic">🤖</span><span><b data-vi="Một người">Tek Kişi</b><span data-vi="Đua với máy">Bilgisayara karşı yarış</span></span></button>
+        <button class="mod" id="m-yerel"><span class="ic">👥</span><span><b data-vi="Cùng màn hình">Aynı Ekran</b><span data-vi="2-5 người luân phiên trên cùng thiết bị">2-5 kişi sırayla aynı cihazda</span></span></button>
+        <button class="mod" id="m-net"><span class="ic">🌐</span><span><b data-vi="Chơi với bạn">Arkadaşınla</b><span data-vi="2-5 người chơi từ xa bằng mã phòng">Oda kodu ile 2-5 kişi uzaktan</span></span></button>
       </div>
     </div>
 
     <div id="b-solo" class="bolum">
-      <div class="etiket">Kaç rakip?</div>
+      <div class="etiket" data-vi="Bao nhiêu đối thủ?">Kaç rakip?</div>
       <div class="secim" id="sec-bot"></div>
-      <div class="etiket">Zorluk</div>
+      <div class="etiket" data-vi="Độ khó">Zorluk</div>
       <div class="secim" id="sec-zorluk"></div>
     </div>
 
     <div id="b-yerel" class="bolum">
-      <div class="etiket">Kaç oyuncu?</div>
+      <div class="etiket" data-vi="Bao nhiêu người chơi?">Kaç oyuncu?</div>
       <div class="secim" id="sec-oyuncu"></div>
-      <div id="log-yerel" class="slogan" style="margin:14px 0 0">Cihazı sırayla birbirinize verin.</div>
+      <div id="log-yerel" class="slogan" style="margin:14px 0 0" data-vi="Truyền thiết bị lần lượt cho nhau.">Cihazı sırayla birbirinize verin.</div>
     </div>
 
     <div id="b-net" class="bolum">
       <div id="online-wrap">
         <div class="row">
-          <button id="net-create" class="btn">🆕 ODA KUR</button>
-          <button id="net-showjoin" class="btn ikincil">🔑 KODA KATIL</button>
+          <button id="net-create" class="btn" data-vi="🆕 TẠO PHÒNG">🆕 ODA KUR</button>
+          <button id="net-showjoin" class="btn ikincil" data-vi="🔑 VÀO PHÒNG">🔑 KODA KATIL</button>
         </div>
         <div id="net-join-row">
           <input id="net-code-in" maxlength="4" placeholder="––––" autocomplete="off" spellcheck="false" />
-          <button id="net-join" class="btn kucuk">KATIL</button>
+          <button id="net-join" class="btn kucuk" data-vi="THAM GIA">KATIL</button>
         </div>
         <div id="net-code-box">
-          <div class="lbl">ODA KODUN</div><div id="net-code">––––</div>
-          <button id="net-copy" class="btn ikincil kucuk">📋 KOPYALA</button>
+          <div class="lbl" data-vi="MÃ PHÒNG CỦA BẠN">ODA KODUN</div><div id="net-code">––––</div>
+          <button id="net-copy" class="btn ikincil kucuk" data-vi="📋 SAO CHÉP">📋 KOPYALA</button>
         </div>
         <div id="net-status"></div>
         <div id="lobi">
           <div id="lobi-liste"></div>
-          <button id="lobi-basla" class="btn">🚀 YARIŞI BAŞLAT</button>
+          <button id="lobi-basla" class="btn" data-vi="🚀 BẮT ĐẦU CUỘC ĐUA">🚀 YARIŞI BAŞLAT</button>
           <div id="lobi-bilgi"></div>
         </div>
       </div>
     </div>
 
     <div class="row" style="display:flex;gap:8px;justify-content:center;margin-top:18px">
-      <button id="m-geri" class="btn ikincil kucuk" style="display:none">← Geri</button>
-      <button id="baslat" class="btn mor" style="display:none">🚀 BAŞLA</button>
-      <button id="kural-goster" class="btn ikincil kucuk">📖 Nasıl Oynanır</button>
+      <button id="m-geri" class="btn ikincil kucuk" style="display:none" data-vi="← Quay lại">← Geri</button>
+      <button id="baslat" class="btn mor" style="display:none" data-vi="🚀 BẮT ĐẦU">🚀 BAŞLA</button>
+      <button id="kural-goster" class="btn ikincil kucuk" data-vi="📖 Cách chơi">📖 Nasıl Oynanır</button>
     </div>
   </div>
 </div>
@@ -299,11 +301,11 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:1px;line-height:1.15;
 <!-- ══ Bitiş ══ -->
 <div id="son-ekran" class="ekran">
   <div class="kart">
-    <h1 id="son-baslik">BİTTİ</h1>
+    <h1 id="son-baslik" data-vi="KẾT THÚC">BİTTİ</h1>
     <div id="podyum"></div>
     <div class="row" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-      <button id="tekrar" class="btn">🔁 YENİ YARIŞ</button>
-      <button id="menuye" class="btn ikincil">🏠 MENÜ</button>
+      <button id="tekrar" class="btn" data-vi="🔁 CUỘC ĐUA MỚI">🔁 YENİ YARIŞ</button>
+      <button id="menuye" class="btn ikincil" data-vi="🏠 MENU">🏠 MENÜ</button>
     </div>
     <div id="son-bilgi" class="slogan" style="margin:12px 0 0"></div>
   </div>
@@ -312,16 +314,16 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:1px;line-height:1.15;
 <!-- ══ Kurallar ══ -->
 <div id="kural" class="ekran">
   <div class="kart">
-    <h2>📖 Nasıl Oynanır</h2>
-    <p><b>Amaç:</b> 40 kareli yolu geçip <span class="kural-ic">🪐</span> hedef gezegene ilk varan kazanır.</p>
-    <p><b>Yakıt:</b> 6 yakıtla başlarsın. Zarı attıktan sonra <b>1 yakıt</b> verip zarı bir artırıp azaltabilir, <b>2 yakıt</b> verip yeniden atabilirsin.</p>
-    <p><span class="kural-ic">🌀</span> <b>Solucan deliği:</b> Üstüne gelirsen ileri fırlarsın.</p>
-    <p><span class="kural-ic">🕳️</span> <b>Kara delik:</b> Üstüne gelirsen geri düşersin.</p>
-    <p><span class="kural-ic">⛽</span> <b>Yakıt deposu:</b> Üstüne gelirsen +3 yakıt.</p>
-    <p><b>Çarpışma:</b> Rakibin bulunduğu kareye konarsan onu <b>6 kare geri</b> itersin ve +1 yakıt alırsın. Başlangıç karesi güvenlidir.</p>
-    <p><b>İpucu:</b> Zarı yakıtla ayarlayıp solucan deliğine tam denk getirmek ya da rakibin tepesine konmak yarışı çevirir.</p>
+    <h2 data-vi="📖 Cách chơi">📖 Nasıl Oynanır</h2>
+    <p data-vi-html="<b>Mục tiêu:</b> Đi qua 40 ô và đến hành tinh <span class="kural-ic">🪐</span> đích trước người khác để thắng."><b>Amaç:</b> 40 kareli yolu geçip <span class="kural-ic">🪐</span> hedef gezegene ilk varan kazanır.</p>
+    <p data-vi-html="<b>Nhiên liệu:</b> Bạn bắt đầu với 6 nhiên liệu. Sau khi tung xúc xắc, có thể dùng <b>1 nhiên liệu</b> để tăng hoặc giảm xúc xắc 1 điểm, hoặc <b>2 nhiên liệu</b> để tung lại."><b>Yakıt:</b> 6 yakıtla başlarsın. Zarı attıktan sonra <b>1 yakıt</b> verip zarı bir artırıp azaltabilir, <b>2 yakıt</b> verip yeniden atabilirsin.</p>
+    <p data-vi-html="<span class="kural-ic">🌀</span> <b>Lỗ giun:</b> Đi vào sẽ nhảy về phía trước."><span class="kural-ic">🌀</span> <b>Solucan deliği:</b> Üstüne gelirsen ileri fırlarsın.</p>
+    <p data-vi-html="<span class="kural-ic">🕳️</span> <b>Lỗ đen:</b> Đi vào sẽ bị đẩy lùi."><span class="kural-ic">🕳️</span> <b>Kara delik:</b> Üstüne gelirsen geri düşersin.</p>
+    <p data-vi-html="<span class="kural-ic">⛽</span> <b>Kho nhiên liệu:</b> Đi vào nhận thêm 3 nhiên liệu."><span class="kural-ic">⛽</span> <b>Yakıt deposu:</b> Üstüne gelirsen +3 yakıt.</p>
+    <p data-vi-html="<b>Va chạm:</b> Nếu đứng cùng ô với đối thủ, bạn đẩy đối thủ <b>lùi 6 ô</b> và nhận thêm 1 nhiên liệu. Ô xuất phát an toàn."><b>Çarpışma:</b> Rakibin bulunduğu kareye konarsan onu <b>6 kare geri</b> itersin ve +1 yakıt alırsın. Başlangıç karesi güvenlidir.</p>
+    <p data-vi-html="<b>Mẹo:</b> Điều chỉnh xúc xắc bằng nhiên liệu để rơi đúng lỗ giun hoặc đứng ngay trên đối thủ có thể lật ngược cuộc đua."><b>İpucu:</b> Zarı yakıtla ayarlayıp solucan deliğine tam denk getirmek ya da rakibin tepesine konmak yarışı çevirir.</p>
     <div style="text-align:center;margin-top:14px">
-      <button id="kural-kapat" class="btn kucuk">ANLADIM</button>
+      <button id="kural-kapat" class="btn kucuk" data-vi="ĐÃ HIỂU">ANLADIM</button>
     </div>
   </div>
 </div>
@@ -329,7 +331,7 @@ h1{font-size:1.75rem;font-weight:900;letter-spacing:1px;line-height:1.15;
 <div id="net-badge"><span id="nb-dot"></span><span id="nb-rol">—</span></div>
 <button id="kural-ac" class="btn">?</button>
 
-<a href="../" style="position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(0,0,0,0.55);color:#e8ecff;font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;font-size:0.85rem;font-weight:700;border-radius:30px;text-decoration:none;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);transition:background 0.3s,transform 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.8)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(0,0,0,0.55)';this.style.transform='scale(1)'">&#8592; Ana Sayfa</a>
+<a href="../" data-vi="← Trang chủ" style="position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(0,0,0,0.55);color:#e8ecff;font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;font-size:0.85rem;font-weight:700;border-radius:30px;text-decoration:none;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);transition:background 0.3s,transform 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.8)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(0,0,0,0.55)';this.style.transform='scale(1)'">&#8592; Ana Sayfa</a>
 
 <script>
 'use strict';

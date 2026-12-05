@@ -8,7 +8,7 @@ Next.js App Router ana sayfası ve statik oyun sayfalarından oluşan oyun porta
 - Ana sayfa `app/page.tsx` + `components/home-page.tsx`; kart verisi `lib/games.ts`, 12 dil sözlüğü ve çeviri yardımcıları `lib/i18n.ts`, stiller `app/globals.css`
 - Paylaşılan statik dosyalar `public/` altında: `analytics.js` (GA4), `dil.js` (statik sayfa dil yardımcıları), `hesap.js` (giriş + Uzay Coin), `multiplayer.js` (oda kodlu çok oyunculu), `destek.js`
 - Firebase: `public/firebase-config.js` (anahtarlar) + `public/firebase-init.js` (tek `initializeApp` — `multiplayer.js` ve `hesap.js` ikisi de bunu import eder) + kök `firebase-rules.json` (kaynak kopya; **konsola elle yapıştırılmadan geçerli olmaz**)
-- Oyun olmayan `public/` klasörleri: `admin/`, `haberler/`, `hediye/`, `logo/`, `sikayetler/`, `skor-tablosu/`, `uzaygpt/`
+- Oyun olmayan `public/` klasörleri: `admin/`, `haberler/`, `hediye/`, `logo/`, `sikayetler/`, `skor-tablosu/`
 - `next.config.mjs` içindeki `legacyPages` bilinen statik sayfaların temiz URL rotalarını tanımlar; `trailingSlash: true`, oyunların göreli `assets/` yollarını doğru çözmek için URL sonuna `/` ekler. Yeni oyun eklerken listeyi güncelle
 
 ## Değişmezler
@@ -61,23 +61,11 @@ Oy, yanıt ve puan **giriş ister** (`public/hesap.js`) — uid olmadan aynı ki
 
 Yanıtlarda "GELİŞTİRİCİ" rozeti sayfanın başındaki `GELISTIRICI_UID` dizisindeki uid'lere çıkar; **varsayılan boştur**, kendi uid'ini konsolda `UzayHesap.kullanici().uid` ile öğrenip ekle. Sayfa coin vermez.
 
-## UzayGPT
-
-`public/uzaygpt/` — Claude API ile çalışan Türkçe sohbet asistanı (soru-cevap + görsel üretimi).
-
-Statik oyun sayfası API anahtarı tarayıcıya konulamaz; araya bir **Cloudflare Worker** girer. `public/uzaygpt/worker.js` bu Worker'ın kaynak kopyasıdır — `firebase-rules.json` gibi, **Cloudflare paneline elle yapıştırılmadan geçerli olmaz**. Anahtar orada `ANTHROPIC_API_KEY` adlı Secret olarak durur. Kurulum ve sorun giderme: `public/uzaygpt/KURULUM.md`.
-
-- Model, hız sınırı, mesaj/token tavanları ve sistem talimatı `worker.js`'in en üstünde — tarayıcı bunları değiştiremez.
-- `IZINLI_ADRESLER` listesi CORS allowlist'i; yeni alan adı eklenirse Worker yeniden deploy edilmeli. `localhost` yerel test için otomatik izinli.
-- Sohbet Anthropic'in SSE akışını olduğu gibi tarayıcıya geçirir; `public/uzaygpt/index.html` sadece `text_delta` parçalarını okur.
-- Görsel: Claude Türkçe isteği İngilizce bir prompt'a çevirir, görseli ücretsiz `image.pollinations.ai` üretir (anahtar gerektirmez). Pollinations'ın metin API'si ücretlidir, kullanılmıyor.
-- **Coin veremez ve bu kasıtlı**: sayfa `UzayHesap.odul()` çağrısı içermez, `public/hesap.js` yalnızca rozet için yüklenir. Model ne söylerse söylesin coin yazılmaz. Buraya bir ödül satırı eklenmemeli — sohbetle sınırsız coin üretilir.
-
 ## 3B modeller (bilgisayar-toplama)
 
 `public/bilgisayar-toplama/` tek oyun olarak hazır `.glb` kullanır; kasa, masa, monitör ve 12 donanım parçası **Blender'da üretilir**:
 
-- Kaynak: `public/bilgisayar-toplama/blender/model.py` — `firebase-rules.json` ve `public/uzaygpt/worker.js` gibi, **asıl gerçek budur**. `.glb`'yi elle düzenleme, script'i düzenleyip yeniden çalıştır:
+- Kaynak: `public/bilgisayar-toplama/blender/model.py` — `firebase-rules.json` gibi, **asıl gerçek budur**. `.glb`'yi elle düzenleme, script'i düzenleyip yeniden çalıştır:
   `blender --background --python public/bilgisayar-toplama/blender/model.py` (`-- --render` eklersen önizleme PNG'leri de çıkar).
 - Çıktı: `assets/parcalar.glb` (~2.8 MB, 12 parça, her biri `P_<id>` düğümü) + `assets/sahne.glb` (~0.8 MB).
 - Koordinat sözleşmesi ikisinde de aynı: kasanın iç tabanı y=0, iç hacim x∈[-6.5,6.5] z∈[-4.5,4.5], yükseklik 4.6. Her parçanın orijini **alt-orta**, böylece oyundaki `PARCALAR[].pos` doğrudan "tabanın oturacağı nokta"dır. Script oyun koordinatlarında yazılır, `GL()/GS()` Blender'a çevirir.

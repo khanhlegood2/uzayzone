@@ -182,16 +182,6 @@ html[dir="rtl"] .uzd-kapat { right: auto; left: 16px; }
   display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
 }
 
-/* UzayGPT: skor tablosunun sarısı yerine mor/mavi */
-.gpt-link {
-  border-color: rgba(180, 78, 255, 0.4);
-  background: rgba(180, 78, 255, 0.09);
-  color: #d9a8ff;
-}
-.gpt-link:hover {
-  background: rgba(180, 78, 255, 0.22); color: #fff;
-  box-shadow: 0 0 26px rgba(180, 78, 255, 0.35);
-}
 
 /* Haberler: camgöbeği */
 .haber-link {

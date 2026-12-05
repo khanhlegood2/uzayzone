@@ -1059,9 +1059,12 @@
   function applyLanguage() {
     const meta = languageMeta(currentLanguage);
     const root = document.documentElement;
-    root.lang = currentLanguage === "zh" ? "zh-CN" : currentLanguage;
-    root.dir = meta.dir;
-    document.title = t("pageTitle");
+    const legacyPage = root.dataset.legacyPage === "true";
+    root.lang = legacyPage
+      ? (currentLanguage === "vi" ? "vi" : "tr")
+      : (currentLanguage === "zh" ? "zh-CN" : currentLanguage);
+    root.dir = legacyPage ? "ltr" : meta.dir;
+    if (!legacyPage) document.title = t("pageTitle");
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
       element.textContent = t(element.dataset.i18n);
@@ -1110,7 +1113,11 @@
 
   function mount() {
     const picker = document.getElementById("languagePicker");
-    if (!picker || picker.dataset.ready === "true") return;
+    if (!picker) {
+      applyLanguage();
+      return;
+    }
+    if (picker.dataset.ready === "true") return;
 
     const label = document.createElement("label");
     label.className = "language-picker";
