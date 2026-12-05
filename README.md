@@ -1,6 +1,6 @@
 # Uzay Zone 🚀
 
-Tarayıcıda çalışan, kurulum gerektirmeyen Türkçe oyun portalı. 23 oyun, hepsi ücretsiz.
+Tarayıcıda çalışan, kurulum gerektirmeyen çok dilli oyun portalı. Ana sayfa 12 dilde; varsayılan dil Tiếng Việt. Oyunların hepsi ücretsiz.
 
 **[uzay.zone](https://uzay.zone)**
 
@@ -44,6 +44,7 @@ Build adımı yok, paket yöneticisi yok, sunucu tarafı kod yok. Her oyun kendi
 uzayzone/
 ├── index.html          # portal — kartlar GAMES array'inden üretilir
 ├── analytics.js        # ortak GA4
+├── dil.js              # ana sayfa dil seçici + 12 dilin çevirileri
 ├── multiplayer.js      # oda kur/katıl + durum senkronu (Firebase Realtime DB)
 ├── firebase-config.js
 ├── <oyun-adi>/
@@ -60,6 +61,10 @@ Kuran oyuncu 4 haneli bir oda kodu alır, karşı taraf kodu girer. İki desen v
 - **Gerçek zamanlı** (ping-pong, sumo, tank, tron): oda kuran fiziği çalıştırıp ~20 Hz durum özeti yayınlar; katılan tarafta girdi gecikmesi yerel tahminle veya kendi nesnesinin sahipliğiyle gizlenir.
 
 Firebase SDK'sı tembel yüklenir — çevrimiçi modu seçmeyen oyuncu hiç indirmez.
+
+### Diller
+
+Ana sayfa Tiếng Việt, English, Türkçe, Español, Français, Deutsch, Português, Русский, 中文, 日本語, 한국어 ve العربية dillerini destekler. Seçim `localStorage['uzayzone-language']` içinde saklanır; varsayılan her zaman `vi` olur. Arama bütün dillerdeki oyun adları ve açıklamalarında çalışır. Oyun sayfalarının kendileri Türkçe kalır.
 
 ## Yerelde çalıştırma
 

@@ -6,7 +6,7 @@ Statik oyun portalı. GitHub Pages'ten yayınlanır (`CNAME`), build adımı yok
 
 - Her oyun kökte kendi klasöründe: `<klasor-adi>/index.html` (küçük harf, tireli, Türkçe karaktersiz)
 - Ana sayfa `index.html` — oyun kartları içindeki `GAMES` array'inden üretilir
-- Paylaşılan kök dosyalar: `analytics.js` (GA4), `hesap.js` (giriş + Uzay Coin), `multiplayer.js` (oda kodlu çok oyunculu), `destek.js`
+- Paylaşılan kök dosyalar: `analytics.js` (GA4), `dil.js` (ana sayfa dil seçici + çeviriler), `hesap.js` (giriş + Uzay Coin), `multiplayer.js` (oda kodlu çok oyunculu), `destek.js`
 - Firebase: `firebase-config.js` (anahtarlar) + `firebase-init.js` (tek `initializeApp` — `multiplayer.js` ve `hesap.js` ikisi de bunu import eder) + `firebase-rules.json` (kaynak kopya; **konsola elle yapıştırılmadan geçerli olmaz**)
 - Oyun olmayan klasörler: `admin/`, `haberler/`, `hediye/`, `logo/`, `sikayetler/`, `skor-tablosu/`, `uzaygpt/`
 
@@ -15,7 +15,7 @@ Statik oyun portalı. GitHub Pages'ten yayınlanır (`CNAME`), build adımı yok
 Mevcut bir oyunu düzenlerken de geçerli:
 
 - **Tek dosya**: CSS ve JS oyunun `index.html`'i içinde inline. Harici dosya yalnızca kütüphane CDN'i ve `assets/`.
-- **Türkçe**: `lang="tr"` ve tüm görünür metinler Türkçe.
+- **Türkçe oyunlar**: Oyun sayfaları `lang="tr"` ve tüm görünür metinleri Türkçedir. Ana sayfa bu kuralın dışındadır: `dil.js` ile 12 dili destekler, varsayılan `vi` (Tiếng Việt) olur.
 - **Bağımsız**: Oyun, portal olmadan `<klasor>/index.html` açılarak da çalışmalı.
 - **Her sayfada analytics**: `</head>` öncesinde `<script src="../analytics.js"></script>`. Measurement ID yalnız `analytics.js` içinde durur.
 - **Her oyunda hesap**: yanına `<script src="../hesap.js" defer></script>`, oyun bitişinde tek satır `window.UzayHesap?.odul('klasor-adi', deger)` ve `hesap.js` içindeki `ODUL` tablosuna oyunun satırı. `?.` şart — hesap sistemi yoksa oyun yine çalışmalı.

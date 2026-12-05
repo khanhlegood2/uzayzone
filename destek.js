@@ -11,6 +11,8 @@
 (function () {
 'use strict';
 
+const metin = (anahtar, varsayilan) => window.UzayDil?.t(anahtar) ?? varsayilan;
+
 const WEB3FORMS_KEY = 'e359632d-f05f-46ea-b449-647bff8d81db';
 
 // ─── Hediye Türleri ───
@@ -603,16 +605,26 @@ document.head.appendChild(stilEl);
 
 const fab = document.createElement('button');
 fab.className = 'uzd-fab';
-fab.innerHTML = '💜 DESTEK OL';
-fab.setAttribute('aria-label', 'Geliştiriciye destek ol');
+fab.innerHTML = '💜 ' + metin('supportButton', 'DESTEK OL');
+fab.setAttribute('aria-label', metin('supportAria', 'Geliştiriciye destek ol'));
 document.body.appendChild(fab);
+
+function destekMetinleriniYenile() {
+  fab.innerHTML = '💜 ' + metin('supportButton', 'DESTEK OL');
+  fab.setAttribute('aria-label', metin('supportAria', 'Geliştiriciye destek ol'));
+  const baslik = document.querySelector('.uzd-baslik');
+  if (baslik) baslik.textContent = metin('supportTitle', 'GELİŞTİRİCİYE DESTEK OL');
+  const kapat = document.querySelector('.uzd-kapat');
+  if (kapat) kapat.setAttribute('aria-label', metin('close', 'Kapat'));
+}
+window.addEventListener('uzayzone:languagechange', destekMetinleriniYenile);
 
 const overlay = document.createElement('div');
 overlay.className = 'uzd-overlay';
 overlay.innerHTML = `
   <div class="uzd-modal" role="dialog" aria-modal="true">
-    <button class="uzd-kapat" aria-label="Kapat">✕</button>
-    <h2 class="uzd-baslik">GELİŞTİRİCİYE DESTEK OL</h2>
+    <button class="uzd-kapat" aria-label="${metin('close', 'Kapat')}">✕</button>
+    <h2 class="uzd-baslik">${metin('supportTitle', 'GELİŞTİRİCİYE DESTEK OL')}</h2>
     <p class="uzd-alt">Uzaydan bir hediye tasarla, istersen yanına mesajını ekle —<br>hepsi geliştiricinin gelen kutusuna fırlatılır 💌</p>
     <div id="uzdGovde">
       <div class="uzd-sekmeler" id="uzdSekmeler"></div>
