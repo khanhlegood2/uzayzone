@@ -27,6 +27,8 @@
 (function () {
 'use strict';
 
+const metin = (anahtar, varsayilan, degiskenler) => window.UzayDil?.t(anahtar, degiskenler) ?? varsayilan;
+
 // Bu script'in bulunduğu klasör = sitenin kökü. Dinamik import() ve linkler
 // belge adresine göre çözülür, o yüzden her yolu bu köke göre kuruyoruz;
 // aksi halde oyun klasörlerinden ../firebase-init.js bulunamaz.
@@ -327,20 +329,20 @@ document.head.appendChild(stil);
 const kok = document.createElement('div');
 kok.className = 'uzh-kok';
 kok.innerHTML =
-  '<button class="uzh-rozet" id="uzhRozet" aria-haspopup="true" aria-expanded="false">GİRİŞ YAP</button>' +
+  '<button class="uzh-rozet" id="uzhRozet" aria-haspopup="true" aria-expanded="false">' + metin('login', 'GİRİŞ YAP') + '</button>' +
   '<div class="uzh-menu" id="uzhMenu" role="menu">' +
-    '<a href="' + url('skor-tablosu/') + '" role="menuitem">🏆 Skor Tablosu</a>' +
-    '<button type="button" id="uzhNickDegis" role="menuitem">✏️ Nickname değiştir</button>' +
-    '<button type="button" id="uzhSifreEkle" role="menuitem">🔐 Şifre belirle</button>' +
+    '<a href="' + url('skor-tablosu/') + '" role="menuitem">🏆 ' + metin('leaderboard', 'Skor Tablosu') + '</a>' +
+    '<button type="button" id="uzhNickDegis" role="menuitem">✏️ ' + metin('changeNickname', 'Nickname değiştir') + '</button>' +
+    '<button type="button" id="uzhSifreEkle" role="menuitem">🔐 ' + metin('setPassword', 'Şifre belirle') + '</button>' +
     '<div class="uzh-ayrac"></div>' +
-    '<button type="button" class="uzh-cikis" id="uzhCikis" role="menuitem">🚪 Çıkış yap</button>' +
+    '<button type="button" class="uzh-cikis" id="uzhCikis" role="menuitem">🚪 ' + metin('logout', 'Çıkış yap') + '</button>' +
   '</div>';
 
 const ortu = document.createElement('div');
 ortu.className = 'uzh-ortu';
 ortu.innerHTML =
   '<div class="uzh-kutu" role="dialog" aria-modal="true" aria-labelledby="uzhBaslik">' +
-    '<button class="uzh-kapat" id="uzhKapat" aria-label="Kapat">✕</button>' +
+    '<button class="uzh-kapat" id="uzhKapat" aria-label="' + metin('close', 'Kapat') + '">✕</button>' +
     '<h2 class="uzh-baslik" id="uzhBaslik"></h2>' +
     '<p class="uzh-alt" id="uzhAlt"></p>' +
     '<div id="uzhGovde"></div>' +
@@ -430,7 +432,7 @@ $('uzhSifreEkle').addEventListener('click', sifreEkleModali);
 // ─── Rozeti tazele ───
 function rozetiCiz() {
   if (!uid) {
-    rozetEl.innerHTML = 'GİRİŞ YAP';
+    rozetEl.innerHTML = metin('login', 'GİRİŞ YAP');
     return;
   }
   const foto = auth && auth.currentUser && auth.currentUser.photoURL;
@@ -440,16 +442,27 @@ function rozetiCiz() {
 
   // Nickname henüz yoksa selamlama yerine yapılması gerekeni göster
   if (!prof.nick) {
-    rozetEl.innerHTML = avatar + '<span class="uzh-ad">Nickname seç</span>';
+    rozetEl.innerHTML = avatar + '<span class="uzh-ad">' + metin('chooseNickname', 'Nickname seç') + '</span>';
     return;
   }
 
   rozetEl.innerHTML =
     avatar +
-    '<span class="uzh-selam">Merhaba,</span>' +
+    '<span class="uzh-selam">' + metin('hello', 'Merhaba,') + '</span>' +
     '<span class="uzh-ad">' + kacisla(prof.nick) + '</span>' +
     '<span class="uzh-coin">🪙 ' + (prof.coin || 0).toLocaleString('tr-TR') + '</span>';
 }
+
+function hesapMetinleriniYenile() {
+  rozetiCiz();
+  $('uzhNickDegis').innerHTML = '✏️ ' + metin('changeNickname', 'Nickname değiştir');
+  $('uzhSifreEkle').innerHTML = '🔐 ' + metin('setPassword', 'Şifre belirle');
+  $('uzhCikis').innerHTML = '🚪 ' + metin('logout', 'Çıkış yap');
+  $('uzhKapat').setAttribute('aria-label', metin('close', 'Kapat'));
+  const skor = document.querySelector('#uzhMenu a');
+  if (skor) skor.innerHTML = '🏆 ' + metin('leaderboard', 'Skor Tablosu');
+}
+window.addEventListener('uzayzone:languagechange', hesapMetinleriniYenile);
 
 function kacisla(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -484,10 +497,13 @@ function kapaliModali() {
         'border-radius:12px;padding:12px 14px;color:#7df9ff;font-size:0.86rem;margin-bottom:14px">npx serve</code>' +
       '<p style="color:#8d88ab;font-size:0.8rem">Sonra çıkan <b>http://localhost:3000</b> adresinden aç.</p>'
     : '<p style="color:#c9c3e2;font-size:0.88rem;line-height:1.65">' +
-        'Hesap sistemine şu an bağlanılamıyor. İnternet bağlantını kontrol edip sayfayı yenile.<br><br>' +
-        '<span style="color:#8d88ab;font-size:0.82rem">Ayrıntı: ' + kacisla(hazirHata && hazirHata.message || 'bilinmiyor') + '</span></p>';
+        metin('accountOfflineMessage',
+          'Hesap sistemine şu an bağlanılamıyor. İnternet bağlantını kontrol edip sayfayı yenile.<br><br>' +
+          '<span style="color:#8d88ab;font-size:0.82rem">Ayrıntı: {detail}</span>',
+          { detail: kacisla(hazirHata && hazirHata.message || 'bilinmiyor') }) + '</p>';
 
-  modalAc('HESAP SİSTEMİ KAPALI', yerelDosya ? 'Yerel sunucu gerekiyor' : 'Bağlantı kurulamadı', govde);
+  modalAc(metin('accountOfflineTitle', 'HESAP SİSTEMİ KAPALI'),
+    yerelDosya ? 'Yerel sunucu gerekiyor' : metin('connectionFailed', 'Bağlantı kurulamadı'), govde);
 }
 
 function girisModali() {
@@ -499,12 +515,12 @@ function girisModali() {
         '<path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-6.9-5.4c-1.9 1.3-4.4 2.2-7.6 2.2-5.8 0-10.7-3.9-12.5-9.2l-7.1 5.5C8.1 41 15.4 46 24 46z"/>' +
         '<path fill="#FBBC05" d="M11.5 28.3c-.5-1.4-.7-2.8-.7-4.3s.3-3 .7-4.3l-7.1-5.5C2.9 17.1 2 20.4 2 24s.9 6.9 2.4 9.8l7.1-5.5z"/>' +
         '<path fill="#EA4335" d="M24 9.5c3.2 0 6 1.1 8.2 3.2l6.1-6.1C34.9 3.1 29.9 1 24 1 15.4 1 8.1 6 4.4 14.2l7.1 5.5C13.3 13.4 18.2 9.5 24 9.5z"/>' +
-      '</svg> Google ile Giriş Yap</button>' +
-    '<button type="button" class="uzh-buton sade" id="uzhMisafir">👾 Misafir olarak oyna</button>' +
-    '<button type="button" class="uzh-buton sade" id="uzhSifreyle">🔐 Şifreyle giriş yap</button>';
+      '</svg> ' + metin('googleLogin', 'Google ile Giriş Yap') + '</button>' +
+    '<button type="button" class="uzh-buton sade" id="uzhMisafir">👾 ' + metin('guestPlay', 'Misafir olarak oyna') + '</button>' +
+    '<button type="button" class="uzh-buton sade" id="uzhSifreyle">🔐 ' + metin('passwordLogin', 'Şifreyle giriş yap') + '</button>';
 
-  modalAc('UZAY ZONE HESABI',
-    'Giriş yap, kendine bir nickname seç ve oynadığın oyunlardan <b style="color:#ffd75e">Uzay Coin</b> kazan.<br>Haftanın ve ayın en iyi 5 oyuncusu skor tablosunda yayınlanır 🏆',
+  modalAc(metin('accountTitle', 'UZAY ZONE HESABI'),
+    metin('accountSubtitle', 'Giriş yap, kendine bir nickname seç ve oynadığın oyunlardan <b style="color:#ffd75e">Uzay Coin</b> kazan.<br>Haftanın ve ayın en iyi 5 oyuncusu skor tablosunda yayınlanır 🏆'),
     govde);
 
   $('uzhGoogle').addEventListener('click', () => sar($('uzhGoogle'), googleGiris));
@@ -518,7 +534,7 @@ function sifreAlaniHTML(id, yerTutucu, tamamlama) {
   return '<div class="uzh-sifre">' +
       '<input class="uzh-giris" id="' + id + '" type="password" maxlength="64" ' +
         'autocomplete="' + tamamlama + '" placeholder="' + yerTutucu + '">' +
-      '<button type="button" class="uzh-goz" id="' + id + 'Goz" aria-label="Şifreyi göster">👁</button>' +
+      '<button type="button" class="uzh-goz" id="' + id + 'Goz" aria-label="' + metin('showPassword', 'Şifreyi göster') + '">👁</button>' +
     '</div>';
 }
 
@@ -528,7 +544,7 @@ function sifreGozBagla(id) {
     const gizli = kutu.type === 'password';
     kutu.type = gizli ? 'text' : 'password';
     goz.textContent = gizli ? '🙈' : '👁';
-    goz.setAttribute('aria-label', gizli ? 'Şifreyi gizle' : 'Şifreyi göster');
+    goz.setAttribute('aria-label', metin(gizli ? 'hidePassword' : 'showPassword', gizli ? 'Şifreyi gizle' : 'Şifreyi göster'));
     kutu.focus();
   });
 }
@@ -548,11 +564,11 @@ function sifreGirisModali() {
   govde.innerHTML =
     '<input class="uzh-giris" id="uzhGirisNick" maxlength="16" autocomplete="username" ' +
       'spellcheck="false" placeholder="nickname">' +
-    sifreAlaniHTML('uzhGirisSifre', 'şifre', 'current-password') +
-    '<button type="button" class="uzh-buton sonuc" id="uzhSifreGiris">GİRİŞ YAP</button>' +
-    '<button type="button" class="uzh-buton sade" id="uzhGirisGeri">← Geri</button>';
+    sifreAlaniHTML('uzhGirisSifre', metin('passwordPlaceholder', 'şifre'), 'current-password') +
+    '<button type="button" class="uzh-buton sonuc" id="uzhSifreGiris">' + metin('login', 'GİRİŞ YAP') + '</button>' +
+    '<button type="button" class="uzh-buton sade" id="uzhGirisGeri">' + metin('back', '← Geri') + '</button>';
 
-  modalAc('ŞİFREYLE GİRİŞ',
+  modalAc(metin('passwordLogin', 'ŞİFREYLE GİRİŞ'),
     'Misafir hesabına şifre belirlediysen buradan gir.<br>Coin\'lerin ve nickname\'in seninle gelir 🚀',
     govde);
 
@@ -654,18 +670,18 @@ function nickModali(ilkKez) {
   const govde = document.createElement('div');
   govde.innerHTML =
     '<input class="uzh-giris" id="uzhNick" maxlength="16" autocomplete="off" spellcheck="false" ' +
-      'placeholder="nickname" value="' + kacisla(prof.nick || '') + '">' +
-    '<button type="button" class="uzh-buton sade" id="uzhNickRastgele">🎲 Rastgele öner</button>' +
+      'placeholder="' + metin('nicknamePlaceholder', 'nickname') + '" value="' + kacisla(prof.nick || '') + '">' +
+    '<button type="button" class="uzh-buton sade" id="uzhNickRastgele">' + metin('randomSuggestion', '🎲 Rastgele öner') + '</button>' +
     (sifreli ? sifreAlaniHTML('uzhNickSifre', 'şifre (en az ' + SIFRE_MIN + ' karakter)', 'new-password') +
                '<p class="uzh-ipucu">Şifreni not et — unutursan geri alınamaz.</p>' : '') +
-    '<button type="button" class="uzh-buton sonuc" id="uzhNickKaydet">KAYDET</button>' +
-    '<button type="button" class="uzh-buton sade" id="uzhNickVazgec">Vazgeç</button>';
+    '<button type="button" class="uzh-buton sonuc" id="uzhNickKaydet">' + metin('save', 'KAYDET') + '</button>' +
+    '<button type="button" class="uzh-buton sade" id="uzhNickVazgec">' + metin('cancel', 'Vazgeç') + '</button>';
 
   let alt = 'Skor tablosunda bu isimle görüneceksin.<br>3–16 karakter; harf, rakam ve alt çizgi.';
   if (sifreli) alt += '<br>Şifreni de belirle: aynı hesaba <b>başka bir bilgisayardan</b> bu isim ve şifreyle girersin.';
   else if (!ilkKez && girisAd) alt += '<br>Giriş adın <b>' + kacisla(girisAd) + '</b> olarak kalır.';
 
-  modalAc(ilkKez ? 'NICKNAME SEÇ' : 'NICKNAME DEĞİŞTİR', alt, govde, !ilkKez);
+  modalAc(metin(ilkKez ? 'chooseNickname' : 'changeNickname', ilkKez ? 'NICKNAME SEÇ' : 'NICKNAME DEĞİŞTİR'), alt, govde, !ilkKez);
 
   const girisEl = $('uzhNick');
   const sifreEl = sifreli ? $('uzhNickSifre') : null;
@@ -745,10 +761,10 @@ function sifreEkleModali() {
   govde.innerHTML =
     sifreAlaniHTML('uzhYeniSifre', 'şifre (en az ' + SIFRE_MIN + ' karakter)', 'new-password') +
     '<p class="uzh-ipucu">Şifreni not et — unutursan geri alınamaz.</p>' +
-    '<button type="button" class="uzh-buton sonuc" id="uzhSifreKaydet">KAYDET</button>' +
-    '<button type="button" class="uzh-buton sade" id="uzhSifreVazgec">Vazgeç</button>';
+    '<button type="button" class="uzh-buton sonuc" id="uzhSifreKaydet">' + metin('save', 'KAYDET') + '</button>' +
+    '<button type="button" class="uzh-buton sade" id="uzhSifreVazgec">' + metin('cancel', 'Vazgeç') + '</button>';
 
-  modalAc('ŞİFRE BELİRLE',
+  modalAc(metin('setPassword', 'ŞİFRE BELİRLE'),
     'Şu an misafir hesabındasın — tarayıcı verilerini silersen coin\'lerin kaybolur.<br>' +
     'Şifre belirlersen <b>' + kacisla(ad) + '</b> ve şifrenle başka bilgisayarlardan da girebilirsin.',
     govde);

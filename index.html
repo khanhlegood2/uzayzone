@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Uzay Zone - Oyun Portalı</title>
+<title>Uzay Zone - Cổng trò chơi</title>
 <link rel="icon" href="logo/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="logo/favicon-16.png">
@@ -54,10 +54,109 @@ canvas#starfield {
 
 /* ─── Header ─── */
 header {
+  position: relative;
   text-align: center;
   margin-bottom: 20px;
   padding-top: 4px;
 }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Dil seçici ─── */
+.language-picker {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 auto 12px;
+  min-height: 38px;
+  padding: 0 11px;
+  border: 1px solid rgba(125, 249, 255, 0.24);
+  border-radius: 30px;
+  background: rgba(10, 10, 28, 0.78);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.language-picker:hover,
+.language-picker:focus-within {
+  border-color: rgba(125, 249, 255, 0.62);
+  background: rgba(15, 20, 42, 0.94);
+  box-shadow: 0 0 24px rgba(125, 249, 255, 0.14);
+}
+
+.language-globe {
+  display: inline-flex;
+  align-items: center;
+  color: #7df9ff;
+  line-height: 1;
+}
+
+.language-select {
+  max-width: 145px;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  color: #dffbff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.language-select option {
+  background: #111126;
+  color: #f2edff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+}
+
+.language-chevron {
+  margin-inline-start: -3px;
+  color: #7df9ff;
+  font-size: 1rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+html[dir="rtl"] body {
+  font-family: 'Nunito', Tahoma, Arial, sans-serif;
+}
+
+html[dir="rtl"] .card-title,
+html[dir="rtl"] .search-title {
+  font-family: 'Nunito', Tahoma, Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .uzh-bar { right: auto; left: 14px; }
+html[dir="rtl"] .uzh-menu { right: auto; left: 0; }
+html[dir="rtl"] .uzh-menu button,
+html[dir="rtl"] .uzh-menu a { text-align: right; }
+html[dir="rtl"] .uzh-rozet,
+html[dir="rtl"] .uzd-fab,
+html[dir="rtl"] .uzd-baslik {
+  font-family: 'Nunito', Tahoma, Arial, sans-serif;
+  letter-spacing: 0;
+}
+html[dir="rtl"] .uzh-kapat,
+html[dir="rtl"] .uzd-kapat { right: auto; left: 16px; }
 
 .site-logo {
   width: 100%;
@@ -157,7 +256,7 @@ header {
 .search-box { position: relative; width: 100%; max-width: 460px; }
 
 .search-box .search-icon {
-  position: absolute; left: 17px; top: 50%; transform: translateY(-50%);
+  position: absolute; inset-inline-start: 17px; top: 50%; transform: translateY(-50%);
   font-size: 0.95rem; opacity: 0.5; pointer-events: none;
 }
 
@@ -171,6 +270,7 @@ header {
   border: 1px solid rgba(255,255,255,0.10);
   border-radius: 30px;
   padding: 13px 44px;
+  padding-inline: 44px;
   outline: none;
   transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
@@ -182,7 +282,7 @@ header {
 }
 
 #searchClear {
-  position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+  position: absolute; inset-inline-end: 13px; top: 50%; transform: translateY(-50%);
   width: 25px; height: 25px; padding: 0;
   border: none; border-radius: 50%;
   background: rgba(255,255,255,0.10); color: #cfcae4;
@@ -521,7 +621,7 @@ header {
 .new-badge {
   position: absolute;
   top: 12px;
-  right: 12px;
+  inset-inline-end: 12px;
   z-index: 5;
   font-family: 'Orbitron', sans-serif;
   font-weight: 700;
@@ -590,6 +690,12 @@ footer {
 @media (max-width: 640px) {
   .site-logo { max-width: 88%; margin: -8px 0 -12px; }
   header { margin-bottom: 14px; padding-top: 2px; }
+  .language-picker {
+    position: static;
+    margin: 0 auto 12px;
+    min-height: 36px;
+  }
+  .language-select { max-width: 155px; font-size: 0.76rem; }
   .filter-bar { gap: 6px; margin-bottom: 20px; }
   .filter-chip { font-size: 0.7rem; padding: 5px 10px; gap: 4px; }
   .filter-chip .chip-count { display: none; }
@@ -625,32 +731,36 @@ footer {
 
 <div class="container">
   <header>
-    <img class="site-logo" src="logo/logo1-orbit-3d-header.svg" alt="Uzay Zone — Oyun Portalı">
+    <img class="site-logo" src="logo/logo1-orbit-3d-header.svg" alt="Uzay Zone — Cổng trò chơi" data-i18n-alt="logoAlt">
     <h1 class="site-title-fallback">UZAY ZONE</h1>
+    <div id="languagePicker"></div>
+    <p id="languageStatus" class="sr-only" aria-live="polite"></p>
     <div class="ust-linkler">
-      <a class="skor-link haber-link" href="haberler/">📡 HABERLER<span class="yeni-rozet" id="haberYeniRozet" style="display:none">YENİ</span></a>
-      <a class="skor-link" href="skor-tablosu/">🏆 SKOR TABLOSU</a>
+      <a class="skor-link haber-link" href="haberler/">📡 <span data-i18n="news">TIN TỨC</span><span class="yeni-rozet" id="haberYeniRozet" style="display:none" data-i18n="new">MỚI</span></a>
+      <a class="skor-link" href="skor-tablosu/">🏆 <span data-i18n="leaderboard">BẢNG XẾP HẠNG</span></a>
       <a class="skor-link gpt-link" href="uzaygpt/">🛰️ UZAYGPT</a>
-      <a class="skor-link sikayet-link" href="sikayetler/">💬 ŞİKAYET VE ÖNERİ</a>
+      <a class="skor-link sikayet-link" href="sikayetler/">💬 <span data-i18n="feedback">PHẢN HỒI & GỢI Ý</span></a>
     </div>
   </header>
   <div class="search-wrap">
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input id="searchInput" type="text" placeholder="Oyun ara…  (örn. simya)"
-             autocomplete="off" spellcheck="false" aria-label="Oyun ara">
-      <button id="searchClear" type="button" aria-label="Aramayı temizle">✕</button>
+      <input id="searchInput" type="text" placeholder="Tìm trò chơi… (ví dụ: giả kim)"
+             autocomplete="off" spellcheck="false" aria-label="Tìm trò chơi"
+             data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchLabel">
+      <button id="searchClear" type="button" aria-label="Xóa tìm kiếm" data-i18n-aria="clearSearch">✕</button>
     </div>
   </div>
   <p class="search-hint" id="searchHint"></p>
 
-  <nav class="filter-bar" id="filterBar" aria-label="Oyun kategorileri"></nav>
+  <nav class="filter-bar" id="filterBar" aria-label="Thể loại trò chơi" data-i18n-aria="categories"></nav>
   <section class="games-grid" id="gamesGrid"></section>
   <footer>
     <p>&copy; 2026 Uzay Zone</p>
   </footer>
 </div>
 
+<script src="dil.js"></script>
 <script>
 // ─── Game Data ───
 const GAMES = [
@@ -1082,18 +1192,21 @@ const NEW_COUNT = 3;
 // ─── Kategoriler ───
 // id: 'all' özel — tüm oyunları gösterir. Diğerleri GAMES içindeki tags ile eşleşir.
 const CATEGORIES = [
-  { id: 'all',     label: 'Tümü',         emoji: '🎮' },
-  { id: 'iki',     label: '2+ Kişilik',   emoji: '👥' },
-  { id: 'tek',     label: 'Tek Kişilik',  emoji: '🕹️' },
-  { id: 'mobil',   label: 'Mobil',        emoji: '📱' },
-  { id: '3d',      label: '3D',           emoji: '🧊' },
-  { id: 'aksiyon', label: 'Aksiyon',      emoji: '⚡' },
-  { id: 'bulmaca', label: 'Bulmaca',      emoji: '🧩' },
-  { id: 'egitici', label: 'Eğitici',      emoji: '📚' },
-  { id: 'rahat',   label: 'Rahatlatıcı',  emoji: '🌈' }
+  { id: 'all',     labelKey: 'all',        emoji: '🎮' },
+  { id: 'iki',     labelKey: 'twoPlus',    emoji: '👥' },
+  { id: 'tek',     labelKey: 'single',     emoji: '🕹️' },
+  { id: 'mobil',   labelKey: 'mobile',     emoji: '📱' },
+  { id: '3d',      labelKey: 'threeD',     emoji: '🧊' },
+  { id: 'aksiyon', labelKey: 'action',     emoji: '⚡' },
+  { id: 'bulmaca', labelKey: 'puzzle',     emoji: '🧩' },
+  { id: 'egitici', labelKey: 'educational', emoji: '📚' },
+  { id: 'rahat',   labelKey: 'relaxing',   emoji: '🌈' }
 ];
 
 let activeCategory = 'all';
+
+const translate = (key, variables) => window.UzayDil?.t(key, variables) ?? key;
+const localizedGame = game => window.UzayDil?.game(game.href, game) ?? game;
 
 function gamesInCategory(id) {
   if (id === 'all') return GAMES;
@@ -1106,7 +1219,7 @@ function renderFilters() {
   bar.innerHTML = CATEGORIES
     .map(c => `
       <button type="button" class="filter-chip${c.id === activeCategory ? ' active' : ''}" data-cat="${c.id}">
-        <span class="chip-emoji">${c.emoji}</span>${c.label}
+        <span class="chip-emoji">${c.emoji}</span>${esc(translate(c.labelKey))}
         <span class="chip-count">${gamesInCategory(c.id).length}</span>
       </button>
     `).join('');
@@ -1142,20 +1255,20 @@ function searchingHTML() {
   return `
     <div class="search-state" role="status" aria-live="polite">
       ${spaceLoaderHTML()}
-      <p class="search-title">ARANIYOR<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></p>
-      <p class="search-sub">Galakside oyunlar taranıyor…</p>
+      <p class="search-title">${esc(translate('searching'))}<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></p>
+      <p class="search-sub">${esc(translate('searchingSub'))}</p>
     </div>`;
 }
 
 function notFoundHTML(query) {
   const sub = query
-    ? `“${esc(query)}” için sonuç yok. Farklı bir kelime dene — oyun adı, türü ya da açıklamasında arıyoruz. 🚀`
-    : 'Bu grupta şimdilik oyun yok. Yakında ekleyeceğiz — başka bir kategoriye göz at! 🚀';
+    ? translate('noResults', { query })
+    : translate('emptyCategory');
   return `
     <div class="search-state not-found" role="status" aria-live="polite">
       ${spaceLoaderHTML()}
-      <p class="search-title">HİÇBİR OYUN BULUNAMADI</p>
-      <p class="search-sub">${sub}</p>
+      <p class="search-title">${esc(translate('notFound'))}</p>
+      <p class="search-sub">${esc(sub)}</p>
     </div>`;
 }
 
@@ -1177,13 +1290,15 @@ function searchThenRender() {
 const esc = s => String(s).replace(/[&<>"']/g,
   c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Türkçe duyarlı normalleştirme: "çöp cümbüşü" ile "cop cumbusu" aynı sayılsın,
-// büyük İ/I ayrımı arama sonucunu bozmasın.
-const TR_FOLD = { 'ı': 'i', 'ş': 's', 'ğ': 'g', 'ü': 'u', 'ö': 'o', 'ç': 'c', 'â': 'a', 'î': 'i', 'û': 'u' };
+// Dile bağımsız normalleştirme: "çöp cümbüşü" ile "cop cumbusu" aynı sayılsın,
+// ayrıca çok dilli aramada aksanlı Latin harfleri de eşleşsin.
 function norm(s) {
   return String(s || '')
-    .toLocaleLowerCase('tr')
-    .replace(/[ışğüöçâîû]/g, c => TR_FOLD[c])
+    .toLocaleLowerCase()
+    .replace(/[øłđæœß]/g, c => ({ 'ø': 'o', 'ł': 'l', 'đ': 'd', 'æ': 'ae', 'œ': 'oe', 'ß': 'ss' }[c]))
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ı/g, 'i')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -1193,11 +1308,12 @@ let searchQuery = '';
 // Oyunu sorguya göre puanla; 0 = eşleşme yok.
 // Başlık eşleşmesi açıklamadan ağır basar — "simya" yazınca Simya en başta çıksın.
 function scoreGame(g, tokens) {
-  const title = norm(g.title);
+  const copy = window.UzayDil?.searchFields(g.href, g) ?? g;
+  const title = norm(copy.title);
   const slug  = norm((g.href || '').replace(/\//g, ''));
-  const genre = norm(g.genre);
+  const genre = norm(copy.genre);
   const tags  = (g.tags || []).map(norm).join(' ');
-  const desc  = norm(g.desc);
+  const desc  = norm(copy.desc);
 
   let total = 0;
   for (const t of tokens) {
@@ -1218,7 +1334,7 @@ function scoreGame(g, tokens) {
 function updateSearchHint(count) {
   const el = document.getElementById('searchHint');
   if (!el) return;
-  el.innerHTML = searchQuery.trim() ? `<b>${count}</b> oyun bulundu` : '';
+  el.innerHTML = searchQuery.trim() ? translate('found', { count: `<b>${count}</b>` }) : '';
 }
 
 // ─── Render Cards ───
@@ -1251,22 +1367,25 @@ function renderCards() {
     return;
   }
 
-  grid.innerHTML = ordered.map((g, i) => `
-    <a href="${g.href}" class="game-card${g.isNew ? ' is-new' : ''}"
-       style="--card-bg:${g.colors.bg};--card-accent:${g.colors.accent};--card-glow:${g.colors.glow};--card-bar:${g.colors.bar};--card-border:${g.colors.border};animation-delay:${i * 0.12}s">
-      ${g.isNew ? '<span class="new-badge">YENİ</span>' : ''}
-      <div class="card-top-bar"></div>
-      <div class="card-body">
-        <div class="card-icon">${g.icon}</div>
-        <h2 class="card-title">${g.title}</h2>
-        <p class="card-genre">${g.genre}</p>
-        <p class="card-desc">${g.desc}</p>
-      </div>
-      <div class="card-footer">
-        <span class="play-btn">OYNA →</span>
-      </div>
-    </a>
-  `).join('');
+  grid.innerHTML = ordered.map((g, i) => {
+    const copy = localizedGame(g);
+    return `
+      <a href="${g.href}" class="game-card${g.isNew ? ' is-new' : ''}"
+         style="--card-bg:${g.colors.bg};--card-accent:${g.colors.accent};--card-glow:${g.colors.glow};--card-bar:${g.colors.bar};--card-border:${g.colors.border};animation-delay:${i * 0.12}s">
+        ${g.isNew ? `<span class="new-badge">${esc(translate('new'))}</span>` : ''}
+        <div class="card-top-bar"></div>
+        <div class="card-body">
+          <div class="card-icon">${g.icon}</div>
+          <h2 class="card-title">${esc(copy.title)}</h2>
+          <p class="card-genre">${esc(copy.genre)}</p>
+          <p class="card-desc">${esc(copy.desc)}</p>
+        </div>
+        <div class="card-footer">
+          <span class="play-btn">${esc(translate('play'))}</span>
+        </div>
+      </a>
+    `;
+  }).join('');
 }
 
 // ─── Arama Kutusu ───
@@ -1303,6 +1422,12 @@ searchInput.addEventListener('keydown', e => {
 });
 
 searchClear.addEventListener('click', () => { clearSearch(true); renderCards(); });
+
+// Dil değişince kategori etiketleri ve kartlar yeniden çizilsin.
+window.addEventListener('uzayzone:languagechange', () => {
+  renderFilters();
+  renderCards();
+});
 
 // "/" tuşu aramaya odaklanır
 addEventListener('keydown', e => {
