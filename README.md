@@ -2,7 +2,7 @@
 
 Tarayıcıda çalışan, kurulum gerektirmeyen çok dilli oyun portalı. Ana sayfa **Next.js + React** ile çalışır ve 12 dili destekler; varsayılan dil Tiếng Việt. Oyunların hepsi ücretsiz.
 
-**[uzay.zone](https://uzay.zone)**
+**[game9k-zone.vercel.app](https://game9k-zone.vercel.app)**
 
 Altısı arkadaşınla uzaktan oynanabiliyor: bir oda kodu paylaşıyorsun, karşı taraf kendi bilgisayarından aynı oyuna giriyor.
 
@@ -122,7 +122,7 @@ Statik oyun sayfalarını Next.js olmadan da denemek için `npx serve public` ku
 2. Framework Preset olarak **Next.js** seçili olduğundan emin ol (`vercel.json` da bunu bildirir).
 3. Build Command: `npm run build` — Output Directory: `.next` (Next.js varsayılanı).
 4. Deploy et. Portalun kendisi için ortam değişkeni gerekmez; Firebase yapılandırması `public/firebase-config.js`, UzayGPT anahtarı ise Cloudflare Worker'da kalır.
-5. Vercel projesine `uzay.zone` alan adını ekle ve DNS kayıtlarını Vercel'in verdiği değerlerle güncelle.
+5. İlk yayında Vercel'in verdiği **`game9k-zone.vercel.app`** adresini kullan. `game9k.com` hazır olduğunda bu alan adını Vercel projesine ekle ve DNS kayıtlarını Vercel'in verdiği değerlerle güncelle.
 
 Eski GitHub Pages akışı yerine artık Next.js/Vercel build'i kullanılır.
 

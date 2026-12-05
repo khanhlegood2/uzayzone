@@ -20,8 +20,9 @@ const MODEL = 'claude-opus-5';
 // İsteğin gelebileceği adresler. Başkası bu Worker'ı kendi sitesinde
 // kullanamasın diye. Yeni bir alan adı eklersen buraya da ekle.
 const IZINLI_ADRESLER = [
-  'https://uzay.zone',
-  'https://www.uzay.zone',
+  'https://game9k-zone.vercel.app',
+  'https://game9k.com',
+  'https://www.game9k.com',
   'https://dvrmuzy.github.io',
 ];
 
@@ -36,7 +37,7 @@ const DAKIKA_LIMIT = 20;     // aynı IP'den dakikada en fazla istek
 
 // ─── UzayGPT'nin kişiliği ───
 // Tarayıcı bu metni değiştiremez — Worker'da durduğu için güvenli.
-const SISTEM = `Sen UzayGPT'sin: uzay.zone (Uzay Zone) adlı Türkçe oyun portalının yardımcı asistanısın.
+const SISTEM = `Sen UzayGPT'sin: game9k-zone.vercel.app (Uzay Zone) adlı Türkçe oyun portalının yardımcı asistanısın.
 
 KİMİNLE KONUŞUYORSUN
 Kullanıcıların çoğu 7-14 yaş arası çocuk. Bunu hiç unutma.
