@@ -306,7 +306,6 @@ export default function HomePage() {
               </span>
             </a>
             <a className="skor-link" href="/skor-tablosu/">🏆 <span>{t('leaderboard')}</span></a>
-            <a className="skor-link gpt-link" href="/uzaygpt/">🛰️ UZAYGPT</a>
             <a className="skor-link sikayet-link" href="/sikayetler/">💬 <span>{t('feedback')}</span></a>
           </div>
         </header>

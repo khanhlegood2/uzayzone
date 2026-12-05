@@ -75,7 +75,7 @@ uzayzone/
 │   ├── <oyun-adi>/
 │   │   ├── index.html   # oyunun tamamı
 │   │   └── assets/      # varsa (CC0 / CC-BY)
-│   └── admin/ hediye/ haberler/ logo/ sikayetler/ skor-tablosu/ uzaygpt/
+│   └── admin/ hediye/ haberler/ logo/ sikayetler/ skor-tablosu/
 ├── firebase-rules.json  # Realtime Database kural kaynak kopyası
 ├── next.config.mjs
 ├── package.json
@@ -121,7 +121,7 @@ Statik oyun sayfalarını Next.js olmadan da denemek için `npx serve public` ku
 1. Bu depoyu Vercel'e import et.
 2. Framework Preset olarak **Next.js** seçili olduğundan emin ol (`vercel.json` da bunu bildirir).
 3. Build Command: `npm run build` — Output Directory: `.next` (Next.js varsayılanı).
-4. Deploy et. Portalun kendisi için ortam değişkeni gerekmez; Firebase yapılandırması `public/firebase-config.js`, UzayGPT anahtarı ise Cloudflare Worker'da kalır.
+4. Deploy et. Portalun kendisi için ortam değişkeni gerekmez; Firebase yapılandırması `public/firebase-config.js` içinde kalır.
 5. İlk yayında Vercel'in verdiği **`game9k-zone.vercel.app`** adresini kullan. `game9k.com` hazır olduğunda bu alan adını Vercel projesine ekle ve DNS kayıtlarını Vercel'in verdiği değerlerle güncelle.
 
 Eski GitHub Pages akışı yerine artık Next.js/Vercel build'i kullanılır.
