@@ -1,2 +1,9 @@
 # Yerel admin paneli — mesajlar kişisel veri içerdiği için repoya girmez
 admin/
+
+# Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.vercel/

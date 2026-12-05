@@ -1,6 +1,6 @@
 # Kütüphane Seçimi
 
-Oyun türüne göre **en uygun aracı** seç. Tek bir CDN `<script>` etiketiyle ekle — npm/build adımı yok, hepsi browser-ready. Birden fazla kütüphane gerekirse birleştirebilirsin (örn. PixiJS + Matter.js).
+Oyun türüne göre **en uygun aracı** seç. Oyunlar `public/` altındaki statik HTML sayfalarıdır; kütüphaneleri tek bir CDN `<script>` etiketiyle ekle. Portalun Next.js npm/build yapısını oyun bağımlılıkları için kullanma. Birden fazla kütüphane gerekirse birleştirebilirsin (örn. PixiJS + Matter.js).
 
 | Tür | Önerilen | Neden |
 |---|---|---|

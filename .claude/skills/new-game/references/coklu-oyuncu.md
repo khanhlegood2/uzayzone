@@ -6,11 +6,11 @@ Tek kişilik oyunlarda (skor koşusu, bulmaca, endless runner) bu dosya hiç oku
 
 ## Altyapı
 
-Kök dizindeki paylaşılan modülü kullan — her oyun için yeniden yazma:
+`public/` altındaki paylaşılan modülleri kullan — her oyun için yeniden yazma:
 
-- `multiplayer.js` — oda kur/katıl, durum senkronu, bağlantı takibi (Firebase Realtime Database)
-- `firebase-config.js` — yapılandırma (hazır, dokunma)
-- `firebase-rules.json` — güvenlik kuralları (referans)
+- `public/multiplayer.js` — oda kur/katıl, durum senkronu, bağlantı takibi (Firebase Realtime Database)
+- `public/firebase-config.js` — yapılandırma (hazır, dokunma)
+- `firebase-rules.json` — güvenlik kuralları (kaynak kopya; Firebase konsoluna elle uygulanır)
 
 **Firebase SDK'sını tembel yükle** — yalnızca kullanıcı çevrimiçi modu seçince inmeli, normal oynayanlar indirmemeli:
 
@@ -40,7 +40,7 @@ Net.leave();
 
 Oda durumu **tek doğruluk kaynağıdır**. Hamle yapan oyuncu yerel durumu değiştirmez; doğrudan odaya yazar. Ekranı **iki taraf da odadan gelen güncellemeyle** çizer. Böylece durum ayrışması imkânsız hale gelir.
 
-Skor gibi biriken değerleri **yalnızca oda kuran** yazsın (iki taraf da yazarsa çift sayılır). Referans: `xox/index.html`.
+Skor gibi biriken değerleri **yalnızca oda kuran** yazsın (iki taraf da yazarsa çift sayılır). Referans: `public/xox/index.html`.
 
 ### B) Gerçek zamanlı (dövüş, yarış, top oyunu, nişancı)
 
@@ -50,14 +50,14 @@ Durum özetini **virgülle ayrılmış sayı dizisi** olarak paketle (JSON deği
 
 Katılan taraftaki girdi gecikmesini gizlemek şart, yoksa oyun "gecikmeli" hissettirir. İki yöntem:
 
-1. **Katılan kendi nesnesinin sahibi olsun** — nesnenin hareketi rakiple etkileşmiyor ise (ping-pong raketi, tron motorunun yolu gibi) katılan onu tamamen yerelde sürüp **konumunu / geçtiği hücreleri** yollasın, host bunları olduğu gibi işleyip yalnızca hakemlik yapsın. En temizi, sıfır gecikme. Referans: `uzay-pingpong/index.html`, `neon-tron/index.html`
-2. **Yerel tahmin + orantılı düzeltme** — nesne rakiple çarpışıyorsa (sumo savaşçısı, tank gibi) katılan aynı hareket fonksiyonunu yerelde çalıştırsın, otoritenin sonucuyla arasındaki hatayı büyüklüğüne göre kapatsın: küçük sapma %5, çarpışma %40, ışınlanma anında. Yalnız **hareketi** tahmin et; ateş etme, hasar ve toplama otoritede kalsın, yoksa iki tarafta ayrı mermi/puan oluşur. Referans: `uzay-sumo/index.html`, `tank-savasi/index.html`
+1. **Katılan kendi nesnesinin sahibi olsun** — nesnenin hareketi rakiple etkileşmiyor ise (ping-pong raketi, tron motorunun yolu gibi) katılan onu tamamen yerelde sürüp **konumunu / geçtiği hücreleri** yollasın, host bunları olduğu gibi işleyip yalnızca hakemlik yapsın. En temizi, sıfır gecikme. Referans: `public/uzay-pingpong/index.html`, `public/neon-tron/index.html`
+2. **Yerel tahmin + orantılı düzeltme** — nesne rakiple çarpışıyorsa (sumo savaşçısı, tank gibi) katılan aynı hareket fonksiyonunu yerelde çalıştırsın, otoritenin sonucuyla arasındaki hatayı büyüklüğüne göre kapatsın: küçük sapma %5, çarpışma %40, ışınlanma anında. Yalnız **hareketi** tahmin et; ateş etme, hasar ve toplama otoritede kalsın, yoksa iki tarafta ayrı mermi/puan oluşur. Referans: `public/uzay-sumo/index.html`, `public/tank-savasi/index.html`
 
 **Dikkat:** Durum özetini oyun *bittiğinde de* göndermeye devam et. Yalnızca "oynanıyor" durumunda gönderirsen katılan oyuncu oyunun bittiğini hiç öğrenemez.
 
-**Bozulabilir dünya** (yıkılan duvar, değişen labirent, rastgele harita) varsa bunu özetin içine koyma — ayrı bir dalda, yalnız değiştiğinde ve kısıtlanmış sıklıkta yolla. Referans: `tank-savasi/index.html` (`map` dalı).
+**Bozulabilir dünya** (yıkılan duvar, değişen labirent, rastgele harita) varsa bunu özetin içine koyma — ayrı bir dalda, yalnız değiştiğinde ve kısıtlanmış sıklıkta yolla. Referans: `public/tank-savasi/index.html` (`map` dalı).
 
-**Lobi de senkronlanmalı** — oyun başlamadan önce karakter/silah/hazır seçimi varsa bunlar da odada tutulmalı; her oyuncu yalnızca kendi yuvasını düzenleyebilmeli ve maçı oda kuran başlatmalı. Referans: `stickman-dovus/index.html`
+**Lobi de senkronlanmalı** — oyun başlamadan önce karakter/silah/hazır seçimi varsa bunlar da odada tutulmalı; her oyuncu yalnızca kendi yuvasını düzenleyebilmeli ve maçı oda kuran başlatmalı. Referans: `public/stickman-dovus/index.html`
 
 Sesleri ve parçacıkları katılan tarafta **durum farkından türet** (hasar arttı → vuruş sesi, skor arttı → sayı sesi); ayrıca olay göndermeye gerek yok.
 
